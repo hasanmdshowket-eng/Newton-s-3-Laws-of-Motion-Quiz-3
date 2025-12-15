@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Science: Newton's Laws (Paper 3)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Classic Academic Typography */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .paper-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .exam-header {
+            border-bottom: 3px double #000;
+        }
+        input[type="radio"] {
+            accent-color: #1e3a8a; /* Dark Blue */
+            transform: scale(1.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Custom Table Styles */
+        .data-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: center;
+        }
+        .data-table th {
+            background-color: #e5e7eb;
+        }
+        /* Graph css for Q18 */
+        .graph-box {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            border-left: 2px solid black;
+            border-bottom: 2px solid black;
+            margin: 20px auto;
+        }
+        .graph-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top right, transparent 48%, blue 50%, transparent 52%);
+        }
+    </style>
+</head>
+<body class="bg-stone-100 min-h-screen text-gray-900">
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white p-8 max-w-2xl w-full paper-shadow rounded border border-stone-300 fade-in">
+            <div class="text-center mb-8 border-b-2 border-gray-200 pb-4">
+                <h1 class="text-3xl font-bold mb-2">Grade 8 Science: Newton's 3 Laws</h1>
+                <h2 class="text-xl">Question Paper 3</h2>
+                <p class="text-lg italic text-gray-600 mt-2">Teacher: MD Showket Hasan</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-xl font-bold mb-2">Student Name:</label>
+                    <input type="text" id="student-name" class="w-full p-3 border-2 border-gray-300 rounded focus:border-blue-900 focus:outline-none text-lg" placeholder="Enter your full name">
+                </div>
+                <div>
+                    <label class="block text-xl font-bold mb-2">Student Number:</label>
+                    <input type="text" id="student-number" class="w-full p-3 border-2 border-gray-300 rounded focus:border-blue-900 focus:outline-none text-lg" placeholder="Enter your ID">
+                </div>
+
+                <div class="bg-blue-50 p-4 rounded border border-blue-200">
+                    <h3 class="font-bold text-blue-900">Exam Instructions:</h3>
+                    <ul class="list-disc ml-5 mt-2 space-y-1">
+                        <li>Duration: <strong>40 Minutes</strong>.</li>
+                        <li>Format: 25 MCQs, 10 Open-Ended Questions.</li>
+                        <li>Timer: Auto-submits when time reaches 00:00.</li>
+                        <li>Grading: Instant grading report provided upon submission.</li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="startExam()" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 px-6 rounded text-xl transition duration-200 shadow-lg">
+                    Start Examination
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXAM INTERFACE -->
+    <div id="exam-interface" class="hidden">
+        <!-- Sticky Header -->
+        <div class="fixed top-0 left-0 w-full bg-white shadow-md z-50 border-b border-gray-300">
+            <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+                <div>
+                    <span id="display-student-name" class="font-bold text-lg block">Student</span>
+                    <span class="text-sm text-gray-500">Grade 8 Science - Paper 3</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-center">
+                        <span class="text-xs text-gray-500 uppercase tracking-wide">Time Remaining</span>
+                        <div id="timer" class="text-2xl font-bold text-red-700 font-mono">40:00</div>
+                    </div>
+                    <button type="button" onclick="confirmSubmission()" class="bg-green-700 hover:bg-green-600 text-white px-4 py-2 rounded font-bold transition">
+                        Submit Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Content -->
+        <div class="max-w-5xl mx-auto mt-24 mb-12 p-8 bg-white paper-shadow min-h-screen border border-stone-200">
+            <div class="exam-header text-center mb-10 pb-6">
+                <h1 class="text-4xl font-bold mb-2">Physics Assessment</h1>
+                <h2 class="text-2xl italic">Newton's Laws of Motion & Inertia</h2>
+                <p class="text-gray-600 mt-2">Paper 3</p>
+            </div>
+
+            <form id="exam-form" onsubmit="event.preventDefault();">
+                <!-- Section 1 -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold border-b-2 border-black mb-6 pb-2">Section 1: Multiple Choice (25 Marks)</h3>
+                    <p class="mb-4 italic text-gray-700">Instructions: Choose the correct answer. Refer to the data tables where indicated.</p>
+                    <div id="mcq-container" class="space-y-8">
+                        <!-- MCQs injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold border-b-2 border-black mb-6 pb-2">Section 2: Open-Ended (10 Marks)</h3>
+                    <p class="mb-6 italic text-gray-600">Answer concisely based on the <strong>Vehicle Dynamics</strong> data provided below.</p>
+                    
+                    <!-- Global Data Table for Section 2 -->
+                    <div class="mb-8 p-4 bg-stone-50 border border-gray-300 rounded shadow-sm">
+                        <h4 class="font-bold text-lg mb-2 text-center underline">Data Table: Vehicle Dynamics</h4>
+                        <table class="data-table bg-white">
+                            <thead>
+                                <tr>
+                                    <th>Vehicle</th>
+                                    <th>Mass (kg)</th>
+                                    <th>Engine Force (N)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Car X</td>
+                                    <td>1,000</td>
+                                    <td>5,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Truck Y</td>
+                                    <td>5,000</td>
+                                    <td>10,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="open-ended-container" class="space-y-8">
+                        <!-- Open-ended injected by JS -->
+                    </div>
+                </div>
+                
+                <div class="border-t-4 border-gray-200 pt-8 text-center">
+                    <p class="mb-4 text-lg">End of Paper. Please review your answers before submitting.</p>
+                    <button type="button" onclick="confirmSubmission()" class="bg-blue-900 text-white text-xl font-bold py-3 px-12 rounded hover:bg-blue-800 shadow-lg transition transform active:scale-95">
+                        Submit Answer Sheet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-lg max-w-md w-full shadow-2xl border-2 border-gray-800">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Confirm Submission?</h3>
+            <p class="text-lg text-gray-600 mb-6">You will not be able to change your answers after submitting.</p>
+            <div class="flex justify-end gap-4">
+                <button onclick="closeModal()" class="px-6 py-2 border-2 border-gray-300 rounded font-bold hover:bg-gray-100 transition">Go Back</button>
+                <button onclick="finalizeExam()" class="px-6 py-2 bg-blue-900 text-white rounded font-bold hover:bg-blue-800 transition shadow">Yes, Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-lg max-w-md w-full shadow-2xl border-l-4 border-red-600">
+            <h3 class="text-xl font-bold text-red-900 mb-2">Error</h3>
+            <p id="error-msg" class="text-gray-600 mb-4"></p>
+            <button onclick="document.getElementById('error-modal').classList.add('hidden')" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300">Close</button>
+        </div>
+    </div>
+
+    <!-- REPORT CARD -->
+    <div id="report-card" class="hidden min-h-screen bg-stone-100 p-4">
+        <div class="max-w-4xl mx-auto bg-white paper-shadow border border-stone-300 p-8 mt-8 fade-in">
+            <div class="text-center border-b-4 border-double border-gray-800 pb-6 mb-8">
+                <h1 class="text-4xl font-bold">Official Grading Report</h1>
+                <p class="text-xl mt-2" id="report-student-name">Student Name</p>
+                <p class="text-gray-600" id="report-date">Date: </p>
+            </div>
+
+            <!-- Score Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-blue-50 p-6 rounded text-center border border-blue-100">
+                    <h3 class="text-gray-600 uppercase tracking-wide font-bold">Total Score</h3>
+                    <div class="text-5xl font-bold text-blue-900 my-2" id="total-score">0/35</div>
+                    <div class="text-xl font-bold" id="percentage-score">0%</div>
+                </div>
+                <div class="bg-green-50 p-6 rounded border border-green-100">
+                    <h3 class="text-gray-600 uppercase tracking-wide font-bold mb-2">Strengths</h3>
+                    <ul id="strengths-list" class="list-disc ml-4 text-green-900 text-lg"></ul>
+                </div>
+                <div class="bg-red-50 p-6 rounded border border-red-100">
+                    <h3 class="text-gray-600 uppercase tracking-wide font-bold mb-2">Weaknesses</h3>
+                    <ul id="weaknesses-list" class="list-disc ml-4 text-red-900 text-lg"></ul>
+                </div>
+            </div>
+
+            <!-- Prep Plan -->
+            <div class="bg-amber-50 p-6 rounded border border-amber-200 mb-10">
+                <h3 class="text-2xl font-bold text-amber-900 mb-3">Personalized Prep Plan</h3>
+                <p id="prep-plan-text" class="text-lg text-gray-800 leading-relaxed"></p>
+            </div>
+
+            <!-- Detailed Key -->
+            <h3 class="text-2xl font-bold border-b border-gray-300 pb-2 mb-6">Answer Key & Explanations</h3>
+            <div id="answer-key-container" class="space-y-6">
+                <!-- Answer keys injected here -->
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-10 flex gap-4 justify-center print:hidden">
+                <button type="button" onclick="downloadReport()" class="bg-gray-800 text-white px-8 py-3 rounded font-bold hover:bg-gray-700 transition">
+                    Download Full Report (.txt)
+                </button>
+                <button type="button" onclick="location.reload()" class="bg-blue-900 text-white px-8 py-3 rounded font-bold hover:bg-blue-800 transition">
+                    Retake Exam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        
+        // Table Visual for MCQs
+        const tableA_HTML = `
+            <div class="my-4 overflow-x-auto">
+                <p class="font-bold text-sm mb-1">Table A: Force Experiments</p>
+                <table class="data-table">
+                    <thead><tr><th>Trial</th><th>Object Mass (kg)</th><th>Net Force (N)</th></tr></thead>
+                    <tbody>
+                        <tr><td>A</td><td>5</td><td>10</td></tr>
+                        <tr><td>B</td><td>5</td><td>20</td></tr>
+                        <tr><td>C</td><td>10</td><td>20</td></tr>
+                        <tr><td>D</td><td>2</td><td>20</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        const graphB_HTML = `
+            <div class="my-4 text-center">
+                <p class="font-bold text-sm">Graph B: Acceleration vs Net Force</p>
+                <div class="graph-box bg-white">
+                    <div class="absolute left-2 top-2 text-xs font-bold">Accel (a)</div>
+                    <div class="absolute right-2 bottom-2 text-xs font-bold">Net Force (F)</div>
+                    <div class="graph-line"></div>
+                </div>
+            </div>
+        `;
+
+        const mcqData = [
+            // PART A
+            { id: 1, cat: "Theoretical", q: "Newton’s First Law describes the natural tendency of objects to resist changes in their state of motion. What is this tendency called?", options: ["Momentum", "Friction", "Inertia", "Gravity"], ans: "Inertia", exp: "Inertia is the resistance to change in motion." },
+            { id: 2, cat: "Theoretical", q: "If you are sitting on a recliner chair and are asked to stand up immediately, you feel resistance. Which law explains this 'laziness'?", options: ["First Law", "Second Law", "Third Law", "Law of Gravitation"], ans: "First Law", exp: "First Law deals with resistance to change (inertia)." },
+            { id: 3, cat: "Theoretical", q: "Which of the following conditions must be met for an object to maintain a constant non-zero velocity?", options: ["The net force must be positive", "The forces acting on it must be balanced", "Friction must be greater than applied force", "It must have zero mass"], ans: "The forces acting on it must be balanced", exp: "Balanced forces result in constant velocity (a=0)." },
+            { id: 4, cat: "Theoretical", q: "What is the standard unit for Force?", options: ["Kilogram (kg)", "Meter per second (m/s)", "Newton (kg·m/s²)", "Joule"], ans: "Newton (kg·m/s²)", exp: "The Newton is defined as kg·m/s²." },
+            { id: 5, cat: "Theoretical", q: "According to Newton’s Third Law, when a bird flies, its wings push the air downwards. What is the reaction force?", options: ["The air pushes the bird upwards", "Gravity pulls the bird down", "The bird pushes the air upwards", "The air resistance slows the bird"], ans: "The air pushes the bird upwards", exp: "Reaction is equal and opposite." },
+            { id: 6, cat: "Theoretical", q: "Why does a heavier brick require more force to move than a tiny brick?", options: ["It has more friction only", "It has less acceleration", "Mass is a measure of inertia; more mass means more resistance", "Gravity acts differently on bricks"], ans: "Mass is a measure of inertia; more mass means more resistance", exp: "Mass is the quantitative measure of inertia." },
+            { id: 7, cat: "Theoretical", q: "'Action and Reaction' forces always act on:", options: ["The same object", "Different objects", "Only stationary objects", "Only moving objects"], ans: "Different objects", exp: "Action/Reaction pairs act on the two interacting objects." },
+            { id: 8, cat: "Theoretical", q: "If a sailor jumps off a huge ship, the ship moves backward slightly, but the sailor moves forward significantly. Why?", options: ["The forces are unequal", "The ship has significantly more mass, so its acceleration is tiny", "The sailor pushes harder than the ship", "The water absorbs the force"], ans: "The ship has significantly more mass, so its acceleration is tiny", exp: "F is equal, but m is huge, so a is small." },
+            { id: 9, cat: "Theoretical", q: "Newton’s Second Law can be summarized by which equation?", options: ["F = m / a", "a = m × F", "F = m × a", "m = F × a"], ans: "F = m × a", exp: "Standard formula for Second Law." },
+            { id: 10, cat: "Theoretical", q: "Which object has the greatest inertia?", options: ["A tennis ball (0.05 kg)", "A textbook (1.5 kg)", "A bicycle (12 kg)", "A car (1500 kg)"], ans: "A car (1500 kg)", exp: "The object with the most mass has the most inertia." },
+            { id: 11, cat: "Theoretical", q: "Forces that are equal in size but opposite in direction are called:", options: ["Balanced forces", "Unbalanced forces", "Net forces", "Accelerated forces"], ans: "Balanced forces", exp: "Equal and opposite forces cancel out." },
+            { id: 12, cat: "Theoretical", q: "When a gun fires a bullet, this is an example of:", options: ["Only the Second Law", "Recoil and the Third Law", "Inertia only", "Balanced forces"], ans: "Recoil and the Third Law", exp: "Recoil is a classic Third Law example." },
+            { id: 13, cat: "Theoretical", q: "If an object is at rest, it will only move if:", options: ["A balanced force acts on it", "An unbalanced force acts on it", "Its mass decreases", "Gravity increases"], ans: "An unbalanced force acts on it", exp: "Unbalanced forces cause changes in motion." },
+            
+            // PART B (Analytical)
+            { id: 14, cat: "Analytical", q: "Refer to Table A. Comparing Trial A and Trial B, what happens to the acceleration when the Force is doubled, keeping mass constant?", visual: tableA_HTML, options: ["Acceleration halves", "Acceleration stays the same", "Acceleration doubles", "Acceleration becomes zero"], ans: "Acceleration doubles", exp: "Force and Acceleration are directly proportional." },
+            { id: 15, cat: "Analytical", q: "Refer to Table A. Which Trial results in the highest acceleration?", visual: tableA_HTML, options: ["Trial A", "Trial B", "Trial C", "Trial D"], ans: "Trial D", exp: "Trial D: 20N / 2kg = 10 m/s² (Highest)." },
+            { id: 16, cat: "Analytical", q: "Refer to Table A. Compare Trial B and Trial C. Why is the acceleration in Trial C lower than in Trial B?", visual: tableA_HTML, options: ["The force is lower", "The mass is doubled, inversely affecting acceleration", "The mass is halved", "Friction increased"], ans: "The mass is doubled, inversely affecting acceleration", exp: "Inverse relationship: double mass = half acceleration." },
+            { id: 17, cat: "Analytical", q: "Calculate the acceleration for Trial A.", visual: tableA_HTML, options: ["0.5 m/s²", "2 m/s²", "50 m/s²", "15 m/s²"], ans: "2 m/s²", exp: "a = 10N / 5kg = 2." },
+            { id: 18, cat: "Analytical", q: "Based on Graph B (Line going straight up), what creates a linear increase in acceleration?", visual: graphB_HTML, options: ["Increasing Mass", "Decreasing Force", "Increasing Net Force", "Removing Gravity"], ans: "Increasing Net Force", exp: "Direct linear proportionality." },
+            { id: 19, cat: "Analytical", q: "A 3 kg object accelerates at 4 m/s². What is the Net Force?", options: ["1.3 N", "7 N", "12 N", "0.75 N"], ans: "12 N", exp: "F = 3kg × 4m/s² = 12N." },
+            { id: 20, cat: "Analytical", q: "Two ice skaters push off each other. Skater A is 50kg, Skater B is 100kg. Which statement is true about the force they experience?", options: ["Skater B feels more force", "Skater A feels more force", "They feel the exact same magnitude of force", "Depends on who pushed"], ans: "They feel the exact same magnitude of force", exp: "3rd Law: Forces are always equal magnitude." },
+            { id: 21, cat: "Analytical", q: "Following Q20, which statement is true about their acceleration?", options: ["Skater A accelerates twice as fast as Skater B", "Skater B accelerates twice as fast as Skater A", "They accelerate at the same rate", "Neither accelerates"], ans: "Skater A accelerates twice as fast as Skater B", exp: "A has half the mass, so double the acceleration." },
+            { id: 22, cat: "Analytical", q: "An object is moving at a constant velocity of 10 m/s in space. What is the Net Force acting on it?", options: ["10 N", "0 N", "9.8 N", "Impossible to tell"], ans: "0 N", exp: "Constant velocity = 0 Acceleration = 0 Net Force." },
+            { id: 23, cat: "Analytical", q: "You apply 100 N of force to a cart, but it does not move. The cart pushes back with:", options: ["0 N", "Less than 100 N", "Exactly 100 N", "More than 100 N"], ans: "Exactly 100 N", exp: "Equal and opposite reaction." },
+            { id: 24, cat: "Analytical", q: "If you double the mass of an object but keep the Force constant, the acceleration will:", options: ["Double", "Quadruple", "Be cut in half", "Stay the same"], ans: "Be cut in half", exp: "Acceleration is inversely proportional to mass." },
+            { id: 25, cat: "Analytical", q: "A swimmer pushes water backward to move forward. To accelerate faster, they must:", options: ["Push water with less force", "Push water with more force", "Increase body mass", "Stop kicking"], ans: "Push water with more force", exp: "More force = more acceleration." }
+        ];
+
+        const openEndedData = [
+            { id: 26, q: "Calculate the acceleration of Car X and Truck Y. Which vehicle speeds up faster?", hint: "Use a = F/m.", keyMatch: ["car x", "5", "2"], correct: "Car X: 5 m/s², Truck Y: 2 m/s². Car X is faster." },
+            { id: 27, q: "Explain why Truck Y has a lower acceleration despite having a stronger engine than Car X.", hint: "Think about Mass.", keyMatch: ["mass", "inertia", "heavy", "heavier"], correct: "Truck Y has more mass (Inertia), which resists acceleration." },
+            { id: 28, q: "If the driver of Truck Y suddenly slams on the brakes, what happens to a box sitting loosely on the passenger seat?", hint: "Newton's 1st Law.", keyMatch: ["forward", "fly", "moves", "slide"], correct: "The box flies forward due to inertia." },
+            { id: 29, q: "A student claims: 'If Car X is traveling at a constant speed of 60 mph on a straight highway, the engine is exerting zero force.' Is this true or false? Explain.", hint: "Applied Force vs Net Force.", keyMatch: ["false", "balance", "friction"], correct: "False. Engine exerts force to balance friction (Net Force is zero)." },
+            { id: 30, q: "Look at the 'Engine Force' column. If Car X hits a wall, the wall hits back with how much force?", hint: "3rd Law.", keyMatch: ["5000", "equal"], correct: "5,000 N (Equal and opposite)." },
+            { id: 31, q: "If we wanted Truck Y to accelerate at the same rate as Car X (5 m/s²), what would the Engine Force need to be?", hint: "F = m × a", keyMatch: ["25000", "25,000"], correct: "25,000 N (5000kg × 5 m/s²)." },
+            { id: 32, q: "A bird flies into the windshield of Truck Y. Which object experiences the greater force of impact: the bird or the truck?", hint: "Trick question based on 3rd Law.", keyMatch: ["same", "equal", "neither"], correct: "They experience the exact same force." },
+            { id: 33, q: "In the collision from Q32, why does the bird bounce off (high acceleration) while the truck barely slows down?", hint: "F = ma", keyMatch: ["mass", "small", "lighter"], correct: "Bird has tiny mass, so same force causes huge acceleration." },
+            { id: 34, q: "If Car X were in deep space (no gravity/friction) and the engine turned off, how long would it keep moving?", hint: "Natural tendency.", keyMatch: ["forever", "infinity", "never", "always"], correct: "Forever (or until acted on by another force)." },
+            { id: 35, q: "Define '1 Newton' using the data from a hypothetical 1kg toy car.", hint: "Definition of unit.", keyMatch: ["1kg", "1m/s", "1 m/s"], correct: "Force to accelerate 1 kg by 1 m/s²." }
+        ];
+
+        let timeLeft = 40 * 60; // 40 minutes in seconds
+        let timerInterval;
+
+        // --- CORE FUNCTIONS ---
+
+        function startExam() {
+            const name = document.getElementById('student-name').value;
+            const number = document.getElementById('student-number').value;
+
+            if(!name || !number) {
+                showError("Please enter both Name and Student Number.");
+                return;
+            }
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('exam-interface').classList.remove('hidden');
+            document.getElementById('display-student-name').innerText = name;
+            document.getElementById('report-student-name').innerText = name + " (ID: " + number + ")";
+            document.getElementById('report-date').innerText = "Date: " + new Date().toLocaleDateString();
+
+            renderQuestions();
+            startTimer();
+        }
+
+        function startTimer() {
+            const timerDisplay = document.getElementById('timer');
+            if(timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.innerText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finalizeExam(); // Auto submit
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        function renderQuestions() {
+            // Render MCQs
+            const mcqContainer = document.getElementById('mcq-container');
+            mcqContainer.innerHTML = ""; 
+            
+            mcqData.forEach((q, index) => {
+                let optionsHtml = '';
+                q.options.forEach(opt => {
+                    optionsHtml += `
+                        <label class="flex items-start gap-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q${q.id}" value="${opt}" class="mt-1">
+                            <span class="text-lg">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                mcqContainer.innerHTML += `
+                    <div class="border border-gray-300 p-6 rounded bg-stone-50 transition hover:shadow-md">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-blue-900">Question ${index + 1}</span>
+                            <span class="text-xs bg-gray-200 px-2 py-1 rounded text-gray-600 uppercase tracking-wide">${q.cat}</span>
+                        </div>
+                        <p class="text-xl font-serif mb-3 leading-relaxed">${q.q}</p>
+                        
+                        ${q.visual ? q.visual : ''}
+
+                        <div class="space-y-1 mt-3">
+                            ${optionsHtml}
+                        </div>
+                        <div class="mt-4 text-sm text-gray-500 italic bg-white p-2 border-l-4 border-blue-200">
+                            <strong>Guided Learning:</strong> Recall the relevant Law or formula.
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Render Open Ended
+            const textContainer = document.getElementById('open-ended-container');
+            textContainer.innerHTML = ""; 
+            openEndedData.forEach((q, index) => {
+                textContainer.innerHTML += `
+                    <div class="border border-gray-300 p-6 rounded bg-stone-50 transition hover:shadow-md">
+                        <div class="flex justify-between mb-4">
+                            <span class="font-bold text-blue-900">Question ${25 + index + 1}</span>
+                        </div>
+                        <p class="text-xl font-serif mb-3 leading-relaxed">${q.q}</p>
+                        
+                        <input type="text" name="oq${q.id}" class="w-full p-3 border-b-2 border-gray-400 bg-transparent focus:border-blue-900 focus:outline-none font-serif text-lg" placeholder="Type answer here...">
+                        
+                        <div class="mt-2 text-sm text-gray-500 italic">
+                            Hint: ${q.hint}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- SUBMISSION LOGIC ---
+
+        function confirmSubmission() {
+            clearInterval(timerInterval);
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            startTimer(); 
+        }
+
+        function finalizeExam() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            clearInterval(timerInterval);
+
+            try {
+                let totalScore = 0;
+                let theoryScore = 0, theoryTotal = 0;
+                let analyticalScore = 0, analyticalTotal = 0;
+                let reportHTML = "";
+                const nameVal = document.getElementById('student-name').value || "Student";
+                
+                let generatedReportText = `GRADE 8 SCIENCE REPORT - PAPER 3\nStudent: ${nameVal}\nDate: ${new Date().toLocaleDateString()}\n\n`;
+
+                // Grade MCQs
+                mcqData.forEach(q => {
+                    const selectedEl = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    const selected = selectedEl ? selectedEl.value : "No Answer";
+                    const isCorrect = selected === q.ans;
+                    
+                    if (q.cat === "Theoretical") theoryTotal++;
+                    else analyticalTotal++;
+
+                    if (isCorrect) {
+                        totalScore++;
+                        if (q.cat === "Theoretical") theoryScore++;
+                        else analyticalScore++;
+                    }
+
+                    reportHTML += generateAnswerKeyItem(q.id, q.q, selected, q.ans, q.exp, isCorrect);
+                    generatedReportText += `Q${q.id}: ${isCorrect ? "CORRECT" : "INCORRECT"}\nYour Ans: ${selected}\nCorrect: ${q.ans}\nNote: ${q.exp}\n\n`;
+                });
+
+                // Grade Open Ended
+                openEndedData.forEach(q => {
+                    const inputEl = document.querySelector(`input[name="oq${q.id}"]`);
+                    const rawInput = inputEl ? inputEl.value : "";
+                    const input = rawInput.toLowerCase().trim();
+                    let isCorrect = false;
+                    
+                    if (input && q.keyMatch.some(key => input.includes(key))) {
+                        isCorrect = true;
+                        totalScore++;
+                        analyticalScore++; 
+                    }
+                    analyticalTotal++;
+
+                    reportHTML += generateAnswerKeyItem(q.id + 25, q.q, rawInput, q.correct, "Keyword match grading.", isCorrect);
+                    generatedReportText += `Q${q.id + 25}: ${isCorrect ? "CORRECT" : "INCORRECT"}\nYour Ans: ${rawInput}\nCorrect: ${q.correct}\n\n`;
+                });
+
+                // Update UI
+                document.getElementById('exam-interface').classList.add('hidden');
+                document.getElementById('report-card').classList.remove('hidden');
+                document.getElementById('answer-key-container').innerHTML = reportHTML;
+                window.scrollTo(0,0);
+
+                // Stats
+                const finalScore = document.getElementById('total-score');
+                finalScore.innerText = `${totalScore}/35`;
+                document.getElementById('percentage-score').innerText = Math.round((totalScore/35)*100) + "%";
+
+                // Analysis
+                const strengths = [];
+                const weaknesses = [];
+
+                if (theoryTotal > 0 && theoryScore/theoryTotal > 0.7) strengths.push("Strong grasp of Theoretical Concepts & Laws.");
+                else if (theoryTotal > 0) weaknesses.push("Needs review of definitions (Inertia, 1st Law).");
+
+                if (analyticalTotal > 0 && analyticalScore/analyticalTotal > 0.7) strengths.push("Excellent Analytical & Math Skills.");
+                else if (analyticalTotal > 0) weaknesses.push("Difficulty interpreting tables and formulas (F=ma).");
+
+                document.getElementById('strengths-list').innerHTML = strengths.map(s => `<li>${s}</li>`).join('') || "<li>No specific strengths detected.</li>";
+                document.getElementById('weaknesses-list').innerHTML = weaknesses.map(w => `<li>${w}</li>`).join('') || "<li>No specific weaknesses detected. Excellent job!</li>";
+
+                // Prep Plan
+                let plan = "Based on your performance: ";
+                if (totalScore < 15) plan += "Focus on the basics. Re-read the definitions of Mass and Inertia. Practice basic F=ma calculations.";
+                else if (totalScore < 25) plan += "Good effort. You understand the laws but struggle with applying them to data tables. Practice more graph questions.";
+                else plan += "Excellent! You are exam ready. Try explaining the 3rd Law examples to a friend to solidify your knowledge.";
+                document.getElementById('prep-plan-text').innerText = plan;
+
+                generatedReportText += `\nSUMMARY:\nScore: ${totalScore}/35\n${plan}`;
+                window.generatedReportBlob = new Blob([generatedReportText], {type: 'text/plain'});
+
+            } catch (e) {
+                console.error(e);
+                showError("Grading Error. Please refresh.");
+            }
+        }
+
+        function generateAnswerKeyItem(id, q, userAns, correctAns, exp, isCorrect) {
+            const statusColor = isCorrect ? "bg-green-100 border-green-300" : "bg-red-50 border-red-200";
+            const icon = isCorrect ? "✓" : "✗";
+            return `
+                <div class="p-4 rounded border ${statusColor} mb-4">
+                    <div class="flex justify-between items-center border-b border-gray-300 pb-2 mb-2">
+                        <span class="font-bold text-gray-700">Question ${id}</span>
+                        <span class="font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'} text-xl">${icon}</span>
+                    </div>
+                    <p class="mb-2 text-gray-800 text-sm font-serif">${q}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mt-3 bg-white bg-opacity-50 p-2 rounded">
+                        <div class="${isCorrect ? 'text-green-800' : 'text-red-800'}">
+                            <strong>Your Answer:</strong> ${userAns || "No Answer"}
+                        </div>
+                        <div class="text-blue-900">
+                            <strong>Correct Answer:</strong> ${correctAns}
+                        </div>
+                    </div>
+                    <div class="mt-2 text-gray-600 text-xs italic">
+                        <strong>Explanation:</strong> ${exp}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showError(msg) {
+            document.getElementById('error-msg').innerText = msg;
+            document.getElementById('error-modal').classList.remove('hidden');
+        }
+
+        function downloadReport() {
+            if (!window.generatedReportBlob) return;
+            const url = window.URL.createObjectURL(window.generatedReportBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            const safeName = document.getElementById('student-name').value.replace(/[^a-z0-9]/gi, '_').toLowerCase() || "student";
+            a.download = `Newton_Paper3_Report_${safeName}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
